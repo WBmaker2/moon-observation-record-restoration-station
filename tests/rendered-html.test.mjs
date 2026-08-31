@@ -82,6 +82,12 @@ test("shows a visible focus marker for programmatically focused primary headings
   assert.match(css, /h1:focus-visible\s*\{[^}]*outline:\s*4px solid var\(--focus\)/s);
 });
 
+test("shows a visible focus marker for feedback headings", async () => {
+  const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
+
+  assert.match(css, /case-workspace__feedback h2:focus/);
+});
+
 test("gives restoration record summaries a 44px touch target", async () => {
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 

@@ -42,15 +42,20 @@ describe("GuidePanel", () => {
     render(<GuidePanel onConfirm={onConfirm} />);
 
     const startButton = screen.getByRole("button", {
-      name: "대표 모형 안내 확인",
+      name: "첫 사건 시작하기",
     });
     expect(startButton).toBeDisabled();
+    expect(screen.getByText("0/5 확인했어요. 모두 확인하면 첫 사건을 시작할 수 있어요.")).toBeInTheDocument();
+    expect(screen.getByText("관측 = 하늘을 보고 달 모양을 적는 일이에요.")).toBeInTheDocument();
     expect(startButton).not.toHaveClass("gi-pulse");
     expect(screen.getAllByRole("checkbox")).toHaveLength(5);
 
-    for (const checkbox of screen.getAllByRole("checkbox")) {
+    fireEvent.click(screen.getAllByRole("checkbox")[0]);
+    expect(screen.getByText("1/5 확인했어요. 모두 확인하면 첫 사건을 시작할 수 있어요.")).toBeInTheDocument();
+    for (const checkbox of screen.getAllByRole("checkbox").slice(1)) {
       fireEvent.click(checkbox);
     }
+    expect(screen.getByText("5/5 확인했어요. 이제 첫 사건을 시작해요.")).toBeInTheDocument();
     expect(startButton).toHaveClass("gi-pulse");
     fireEvent.click(startButton);
 
@@ -124,6 +129,7 @@ describe("CaseWorkspace", () => {
 
     expect(onComplete).not.toHaveBeenCalled();
     expect(screen.getByText(CASES[0].successCopy)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "찾은 답 확인" })).toHaveFocus();
     expect(screen.getByRole("heading", { name: CASES[0].title })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "다음 사건으로" })).toBeEnabled();
     expect(screen.getByRole("button", { name: "다음 사건으로" })).toHaveClass(
@@ -187,6 +193,16 @@ describe("CaseWorkspace", () => {
     expect(
       screen.queryByText("뒤 기록 근거 1개를 골라야 해요."),
     ).not.toBeInTheDocument();
+  });
+
+  it("오답 피드백 제목으로 초점을 옮긴다", () => {
+    render(<CaseWorkspace caseData={CASES[0]} onComplete={vi.fn()} />);
+
+    confirmOrder();
+    fireEvent.click(screen.getByRole("button", { name: "고른 답 확인하기" }));
+
+    expect(screen.getByRole("heading", { name: "다시 근거를 살펴봐요" })).toHaveFocus();
+    expect(screen.getByRole("heading", { name: "다시 근거를 살펴봐요" })).toHaveAttribute("tabindex", "-1");
   });
 
   it("변화 방향을 빼거나 틀리게 고르면 완료하지 않고 안내한다", () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type Ref } from "react";
+import { useEffect, useRef, useState, type Ref } from "react";
 import { PHASES } from "../data/phases";
 import { judgeAnswer } from "../domain/judge";
 import type {
@@ -54,6 +54,7 @@ export function CaseWorkspace({
 }: CaseWorkspaceProps) {
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [feedback, setFeedback] = useState<string[]>([]);
+  const feedbackHeadingRef = useRef<HTMLHeadingElement>(null);
   const [completed, setCompleted] = useState(false);
   const [completedAnswer, setCompletedAnswer] = useState<CaseAnswer | null>(null);
   const isMultipleCase = caseData.certainty === "multiple-possible";
@@ -68,6 +69,10 @@ export function CaseWorkspace({
     evidenceReady &&
     draft.trendId !== null &&
     draft.certainty !== null;
+
+  useEffect(() => {
+    if (feedback.length > 0) feedbackHeadingRef.current?.focus();
+  }, [feedback]);
 
   function chooseCandidate(candidateId: PhaseId) {
     const candidateIds = isMultipleCase
@@ -260,7 +265,9 @@ export function CaseWorkspace({
 
       {feedback.length > 0 ? (
         <section aria-live="polite" className="case-workspace__feedback">
-          <h2>{completed ? "찾은 답 확인" : "다시 근거를 살펴봐요"}</h2>
+          <h2 ref={feedbackHeadingRef} tabIndex={-1}>
+            {completed ? "찾은 답 확인" : "다시 근거를 살펴봐요"}
+          </h2>
           {feedback.map((message) => (
             <p key={message}>{message}</p>
           ))}

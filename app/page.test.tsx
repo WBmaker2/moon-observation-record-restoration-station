@@ -10,7 +10,7 @@ function beginFirstCase() {
   for (const checkbox of screen.getAllByRole("checkbox")) {
     fireEvent.click(checkbox);
   }
-  fireEvent.click(screen.getByRole("button", { name: "대표 모형 안내 확인" }));
+  fireEvent.click(screen.getByRole("button", { name: "첫 사건 시작하기" }));
 }
 
 function completeFirstCase() {
@@ -102,7 +102,7 @@ describe("Home", () => {
     fireEvent.click(helpButton);
     expect(screen.getByRole("dialog", { name: "도움말" })).toBeInTheDocument();
     expect(
-      screen.getByText("시간 간격까지 살펴보고, 가장 알맞은 대표 모양 하나를 골라요."),
+      screen.getByText("밝은 부분이 커지는지 작아지는지 찾아요."),
     ).toBeInTheDocument();
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.queryByRole("dialog", { name: "도움말" })).not.toBeInTheDocument();
@@ -170,6 +170,7 @@ describe("Home", () => {
     render(<Home />);
 
     fireEvent.click(screen.getByRole("button", { name: "업데이트 내역" }));
+    expect(screen.getByText("2026-08-31 · v1.5.0")).toBeInTheDocument();
     expect(screen.getByText("2026-08-16 · v1.4.0")).toBeInTheDocument();
     expect(
       screen.getByText(

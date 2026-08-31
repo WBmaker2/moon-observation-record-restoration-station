@@ -42,6 +42,7 @@ export function GuidePanel({ onConfirm }: GuidePanelProps) {
         아래 여덟 모양은 여러 날의 변화를 알아보기 쉽게 묶은 연습용
         모형이에요.
       </p>
+      <p>관측 = 하늘을 보고 달 모양을 적는 일이에요.</p>
 
       <ol aria-label="대표 달 모형 순서" className="guide-panel__phases">
         {PHASES.map((phase) => (
@@ -55,6 +56,11 @@ export function GuidePanel({ onConfirm }: GuidePanelProps) {
 
       <fieldset>
         <legend>시작하기 전에 모두 확인해요.</legend>
+        <p aria-live="polite" className="guide-panel__progress">
+          {confirmedLimits.length}/5 확인했어요. {allLimitsConfirmed
+            ? "이제 첫 사건을 시작해요."
+            : "모두 확인하면 첫 사건을 시작할 수 있어요."}
+        </p>
         {modelLimits.map((limit) => (
           <label key={limit}>
             <input
@@ -73,7 +79,7 @@ export function GuidePanel({ onConfirm }: GuidePanelProps) {
         onClick={onConfirm}
         type="button"
       >
-        대표 모형 안내 확인
+        첫 사건 시작하기
       </button>
     </section>
   );

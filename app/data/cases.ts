@@ -5,7 +5,7 @@ const TREND_CHOICES: TrendChoice[] = [
   { id: "growing", label: "지구에서 밝게 보이는 부분이 커지는 중이에요" },
   { id: "shrinking", label: "지구에서 밝게 보이는 부분이 작아지는 중이에요" },
   { id: "full-turn", label: "지구에서 밝게 보이는 부분의 변화 방향이 바뀌는 지점이에요" },
-  { id: "insufficient", label: "기록만으로 하나를 정하기 어려워요" },
+  { id: "insufficient", label: "밝은 부분의 변화 방향을 알기 어려워요" },
 ];
 
 const orientation = "normalized-northern-model" as const;

@@ -12,7 +12,13 @@ export async function generateMetadata(): Promise<Metadata> {
     requestHeaders.get("x-forwarded-host") ??
     requestHeaders.get("host") ??
     "localhost";
-  const protocol = requestHeaders.get("x-forwarded-proto") === "http" ? "http" : "https";
+  const forwardedProtocol = requestHeaders.get("x-forwarded-proto");
+  const isLocalHost =
+    host === "localhost" ||
+    host.startsWith("localhost:") ||
+    host === "127.0.0.1" ||
+    host.startsWith("127.0.0.1:");
+  const protocol = forwardedProtocol ?? (isLocalHost ? "http" : "https");
 
   return {
     metadataBase: new URL(`${protocol}://${host}`),

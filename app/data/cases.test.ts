@@ -94,7 +94,8 @@ describe("CASES", () => {
     ]);
 
     expect(studentCopy.join(" ")).toContain("지구에서 밝게 보이는 부분");
-    expect(studentCopy.join(" ")).not.toContain("밝은 부분");
+    expect(CASES[0].trendChoices.at(-1)?.label).toBe("밝은 부분의 변화 방향을 알기 어려워요");
+    expect(CASES[0].trendChoices.at(-1)?.label).not.toBe("기록만으로 하나를 정하기 어려워요");
   });
 
   it("모든 근거 문장은 빈 기록을 주어로 분명하게 드러낸다", () => {
