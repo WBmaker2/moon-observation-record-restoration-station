@@ -168,6 +168,8 @@ describe("CaseWorkspace", () => {
       screen.getByRole("radio", { name: "하나가 가장 알맞아요" }),
     );
     fireEvent.click(screen.getByRole("radio", { name: /보름달/ }));
+    expect(screen.getByText("달 모양을 바꿨어요. 앞뒤 근거와 변화 방향, 답을 얼마나 믿을지 다시 골라요.")).toBeInTheDocument();
+    expect(screen.getByText("달 모양을 바꿨어요. 앞뒤 근거와 변화 방향, 답을 얼마나 믿을지 다시 골라요.")).toHaveAttribute("aria-live", "polite");
 
     for (const evidence of CASES[0].evidence) {
       expect(
@@ -193,6 +195,9 @@ describe("CaseWorkspace", () => {
     expect(
       screen.queryByText("뒤 기록 근거 1개를 골라야 해요."),
     ).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("checkbox", { name: CASES[0].evidence[0].label }));
+    expect(screen.queryByText("달 모양을 바꿨어요. 앞뒤 근거와 변화 방향, 답을 얼마나 믿을지 다시 골라요.")).not.toBeInTheDocument();
   });
 
   it("오답 피드백 제목으로 초점을 옮긴다", () => {

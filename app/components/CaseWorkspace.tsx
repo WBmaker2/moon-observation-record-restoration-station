@@ -42,6 +42,9 @@ const certaintyOptions: { id: Certainty; label: string }[] = [
   { id: "not-enough-information", label: "기록만으로 하나를 정하기 어려워요" },
 ];
 
+const selectionResetMessage =
+  "달 모양을 바꿨어요. 앞뒤 근거와 변화 방향, 답을 얼마나 믿을지 다시 골라요.";
+
 function toggleId<T extends string>(ids: T[], id: T) {
   return ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id];
 }
@@ -54,6 +57,7 @@ export function CaseWorkspace({
 }: CaseWorkspaceProps) {
   const [draft, setDraft] = useState<Draft>(emptyDraft);
   const [feedback, setFeedback] = useState<string[]>([]);
+  const [selectionNotice, setSelectionNotice] = useState<string | null>(null);
   const feedbackHeadingRef = useRef<HTMLHeadingElement>(null);
   const [completed, setCompleted] = useState(false);
   const [completedAnswer, setCompletedAnswer] = useState<CaseAnswer | null>(null);
@@ -75,6 +79,10 @@ export function CaseWorkspace({
   }, [feedback]);
 
   function chooseCandidate(candidateId: PhaseId) {
+    const hadDependentChoices =
+      draft.evidenceIds.length > 0 ||
+      draft.trendId !== null ||
+      draft.certainty !== null;
     const candidateIds = isMultipleCase
       ? toggleId(draft.candidateIds, candidateId)
       : [candidateId];
@@ -94,6 +102,7 @@ export function CaseWorkspace({
       certainty: null,
     }));
     setFeedback([]);
+    setSelectionNotice(hadDependentChoices ? selectionResetMessage : null);
   }
 
   function toggleEvidence(evidenceId: string) {
@@ -102,6 +111,7 @@ export function CaseWorkspace({
       evidenceIds: toggleId(current.evidenceIds, evidenceId),
     }));
     setFeedback([]);
+    setSelectionNotice(null);
   }
 
   function submitRestoration() {
@@ -195,6 +205,11 @@ export function CaseWorkspace({
             </label>
           );
         })}
+        {selectionNotice ? (
+          <p aria-live="polite" className="choice-status">
+            {selectionNotice}
+          </p>
+        ) : null}
       </fieldset>
 
       <fieldset disabled={draft.candidateIds.length === 0 || completed}>
@@ -227,6 +242,7 @@ export function CaseWorkspace({
               onChange={() => {
                 setDraft((current) => ({ ...current, trendId: choice.id }));
                 setFeedback([]);
+                setSelectionNotice(null);
               }}
               type="radio"
             />
@@ -246,6 +262,7 @@ export function CaseWorkspace({
               onChange={() => {
                 setDraft((current) => ({ ...current, certainty: option.id }));
                 setFeedback([]);
+                setSelectionNotice(null);
               }}
               type="radio"
             />

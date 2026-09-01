@@ -170,6 +170,8 @@ describe("Home", () => {
     render(<Home />);
 
     fireEvent.click(screen.getByRole("button", { name: "업데이트 내역" }));
+    expect(screen.getByText("2026-09-01 · v1.6.0")).toBeInTheDocument();
+    expect(screen.getByText("달 모양을 바꿀 때 다시 골라야 하는 선택을 알려 주도록 안내를 더했어요.")).toBeInTheDocument();
     expect(screen.getByText("2026-08-31 · v1.5.0")).toBeInTheDocument();
     expect(screen.getByText("2026-08-16 · v1.4.0")).toBeInTheDocument();
     expect(
