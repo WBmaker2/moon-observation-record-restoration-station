@@ -64,7 +64,7 @@ public/
 
 - [ ] **Step 1: Sites 프로젝트를 한 번만 초기화하고 개발 화면을 연다**
 
-Run: `/Users/kimhongnyeon/.codex/plugins/cache/openai-bundled/sites/0.1.30/scripts/init-site.sh "$PWD"`
+Run: `~/.codex/plugins/cache/openai-bundled/sites/0.1.30/scripts/init-site.sh "$PWD"`
 
 Expected: starter files, `.openai/hosting.json`, dependency lockfile, healthy local development URL.
 
